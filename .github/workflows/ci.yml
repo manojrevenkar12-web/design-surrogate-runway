@@ -32,7 +32,8 @@ jobs:
         run: |
           docker build -t dsr:ci .
           docker run -d -p 8080:8080 --name api dsr:ci
-          for i in $(seq 1 60); do curl -sf localhost:8080/readyz && break; sleep 2; done
+          for i in $(seq 1 60); do curl -sf localhost:8080/readyz && break; sleep 2; done || true
+          curl -sf localhost:8080/readyz || { docker logs api; exit 1; }
           test "$(docker exec api id -u)" = "10001"
           curl -sf localhost:8080/v1/size -H 'content-type: application/json' -d @deploy/examples/zurich-office.json | jq -e '.out_of_distribution_rooms == 0'
           curl -sf localhost:8080/v1/size -H 'content-type: application/json' -d @deploy/examples/dubai-lab.json | jq -e '.out_of_distribution_rooms == 24'

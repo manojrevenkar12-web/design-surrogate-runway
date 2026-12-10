@@ -1,5 +1,6 @@
 FROM python:3.12-slim AS base
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DSR_REGISTRY=/var/lib/dsr/registry
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DSR_REGISTRY=/var/lib/dsr/registry \
+    DSR_CONFIG=/app/configs DSR_SEED_MODEL=/app/deploy/model/v1.json
 WORKDIR /app
 COPY pyproject.toml constraints.txt ./
 COPY src ./src
