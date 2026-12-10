@@ -1,0 +1,495 @@
+{
+ "compare": {
+  "platform_vs_always_physics": {
+   "cost_gain_eur": -170102.73333333316,
+   "years_cheaper": 1,
+   "years_fewer_undersized": 2
+  },
+  "platform_vs_platform_no_decision_check": {
+   "cost_gain_eur": 235315.0,
+   "years_cheaper": 4,
+   "years_fewer_undersized": 5
+  },
+  "platform_vs_platform_no_fallback": {
+   "cost_gain_eur": 7216627.3999999985,
+   "years_cheaper": 6,
+   "years_fewer_undersized": 6
+  },
+  "platform_vs_platform_no_slices": {
+   "cost_gain_eur": 73199.33333333349,
+   "years_cheaper": 4,
+   "years_fewer_undersized": 6
+  },
+  "platform_vs_ship_on_average": {
+   "cost_gain_eur": 12747211.533333335,
+   "years_cheaper": 6,
+   "years_fewer_undersized": 6
+  }
+ },
+ "derived": {
+  "break_even_hours_per_room": 0.7204774125535738,
+  "cost_vs_physics_eur": 170102.73333333316,
+  "hours_saved": 3011.6966666666667,
+  "hours_saved_share": 0.41319324080214026,
+  "regressions_saved_by_slices": 1.333333333333333,
+  "undersized_ratio_vs_average": 0.06691449814126393
+ },
+ "designs": {
+  "always_physics": {
+   "audit_rooms": 0.0,
+   "bad_months": 0.0,
+   "blocked_by_gate": 0.0,
+   "blocked_by_shadow": 0.0,
+   "candidates": 0.0,
+   "cost_eur": 2090701.6666666667,
+   "decision_checks": 0.0,
+   "engineer_hours": 7288.833333333333,
+   "fallback_rooms": 0.0,
+   "monthly_fallback_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "net_eur": -2090701.6666666667,
+   "oversize_kw": 3245.8333333333335,
+   "per_year": {
+    "cost_eur": [
+     1716830.0,
+     1970100.0,
+     2376900.0,
+     2119180.0,
+     1872560.0,
+     2488640.0
+    ],
+    "engineer_hours": [
+     7171.5,
+     7667.5,
+     7495.0,
+     7201.5,
+     7000.5,
+     7197.0
+    ],
+    "regressions": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "undersized": [
+     1.0,
+     0.0,
+     1.0,
+     4.0,
+     0.0,
+     2.0
+    ]
+   },
+   "physics_rooms": 14577.666666666666,
+   "projects": 168.0,
+   "promotions": 0.0,
+   "regressions": 0.0,
+   "rollbacks": 0.0,
+   "rooms": 14577.666666666666,
+   "served_loss": 0.0,
+   "served_loss_new": 0.0,
+   "surrogate_rooms": 0.0,
+   "surrogate_share": 0.0,
+   "tco2": 649.1666666666666,
+   "undersized_new": 1.0,
+   "undersized_per_year": 1.3333333333333333,
+   "years_with_undersizing": 4
+  },
+  "platform": {
+   "audit_rooms": 336.3333333333333,
+   "bad_months": 5.333333333333333,
+   "blocked_by_gate": 5.333333333333333,
+   "blocked_by_shadow": 1.6666666666666667,
+   "candidates": 12.0,
+   "cost_eur": 2260804.4,
+   "decision_checks": 31.666666666666668,
+   "engineer_hours": 4277.136666666666,
+   "fallback_rooms": 7812.0,
+   "monthly_fallback_share": [
+    0.5221,
+    0.3593,
+    0.3241,
+    0.6389,
+    0.6391,
+    0.7215,
+    0.5685,
+    0.6461,
+    0.4608,
+    0.5277,
+    0.5138,
+    0.4924
+   ],
+   "net_eur": -2260804.4,
+   "oversize_kw": 4050.0,
+   "per_year": {
+    "cost_eur": [
+     1932515.6,
+     2096405.6,
+     2747076.0,
+     2060545.2,
+     2089589.6,
+     2638694.4
+    ],
+    "engineer_hours": [
+     4218.4800000000005,
+     4365.4800000000005,
+     4391.900000000001,
+     4077.06,
+     4433.679999999999,
+     4176.219999999999
+    ],
+    "regressions": [
+     2.0,
+     2.0,
+     5.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "undersized": [
+     1.0,
+     3.0,
+     3.0,
+     4.0,
+     1.0,
+     6.0
+    ]
+   },
+   "physics_rooms": 7812.0,
+   "projects": 168.0,
+   "promotions": 4.666666666666667,
+   "regressions": 3.0,
+   "rollbacks": 0.0,
+   "rooms": 14577.666666666666,
+   "served_loss": 0.21716196009967167,
+   "served_loss_new": 0.16595532655186637,
+   "surrogate_rooms": 6765.666666666667,
+   "surrogate_share": 0.4641117691445819,
+   "tco2": 810.0,
+   "undersized_new": 1.5,
+   "undersized_per_year": 3.0,
+   "years_with_undersizing": 6
+  },
+  "platform_no_decision_check": {
+   "audit_rooms": 472.0,
+   "bad_months": 3.5,
+   "blocked_by_gate": 6.5,
+   "blocked_by_shadow": 1.6666666666666667,
+   "candidates": 12.0,
+   "cost_eur": 2496119.4,
+   "decision_checks": 0.0,
+   "engineer_hours": 3081.8450000000007,
+   "fallback_rooms": 5124.5,
+   "monthly_fallback_share": [
+    0.2945,
+    0.1148,
+    0.0656,
+    0.5176,
+    0.5136,
+    0.4312,
+    0.4525,
+    0.5714,
+    0.2863,
+    0.2554,
+    0.3329,
+    0.3519
+   ],
+   "net_eur": -2496119.4,
+   "oversize_kw": 4675.0,
+   "per_year": {
+    "cost_eur": [
+     2164699.2,
+     1995886.8,
+     2726064.0,
+     2180229.6,
+     2655664.4000000004,
+     3254172.4
+    ],
+    "engineer_hours": [
+     3070.0100000000016,
+     3444.4900000000002,
+     3091.8000000000006,
+     2886.9300000000003,
+     3150.9700000000016,
+     2846.869999999999
+    ],
+    "regressions": [
+     1.0,
+     0.0,
+     0.0,
+     5.0,
+     2.0,
+     2.0
+    ],
+    "undersized": [
+     6.0,
+     2.0,
+     7.0,
+     4.0,
+     6.0,
+     9.0
+    ]
+   },
+   "physics_rooms": 5124.5,
+   "projects": 168.0,
+   "promotions": 3.8333333333333335,
+   "regressions": 1.6666666666666667,
+   "rollbacks": 0.0,
+   "rooms": 14577.666666666666,
+   "served_loss": 0.16157127734000667,
+   "served_loss_new": 0.169760546332017,
+   "surrogate_rooms": 9453.166666666666,
+   "surrogate_share": 0.6484691194292639,
+   "tco2": 935.0,
+   "undersized_new": 2.0,
+   "undersized_per_year": 5.666666666666667,
+   "years_with_undersizing": 6
+  },
+  "platform_no_fallback": {
+   "audit_rooms": 527.1666666666666,
+   "bad_months": 6.0,
+   "blocked_by_gate": 5.666666666666667,
+   "blocked_by_shadow": 2.3333333333333335,
+   "candidates": 12.0,
+   "cost_eur": 9477431.799999999,
+   "decision_checks": 44.5,
+   "engineer_hours": 2597.99,
+   "fallback_rooms": 4036.3333333333335,
+   "monthly_fallback_share": [
+    0.3224,
+    0.259,
+    0.2978,
+    0.1869,
+    0.2078,
+    0.3511,
+    0.2953,
+    0.3328,
+    0.2645,
+    0.2666,
+    0.3248,
+    0.2373
+   ],
+   "net_eur": -9477431.799999999,
+   "oversize_kw": 19787.5,
+   "per_year": {
+    "cost_eur": [
+     6691524.800000001,
+     8727435.2,
+     7992414.8,
+     19450730.0,
+     5774826.8,
+     8227659.199999999
+    ],
+    "engineer_hours": [
+     2689.3900000000012,
+     2342.81,
+     2717.6399999999994,
+     2797.3500000000004,
+     2581.4899999999993,
+     2459.2599999999984
+    ],
+    "regressions": [
+     3.0,
+     4.0,
+     4.0,
+     3.0,
+     1.0,
+     3.0
+    ],
+    "undersized": [
+     44.0,
+     48.0,
+     21.0,
+     25.0,
+     25.0,
+     46.0
+    ]
+   },
+   "physics_rooms": 4036.3333333333335,
+   "projects": 168.0,
+   "promotions": 3.6666666666666665,
+   "regressions": 3.0,
+   "rollbacks": 0.5,
+   "rooms": 14577.666666666666,
+   "served_loss": 0.706160689768792,
+   "served_loss_new": 0.9129354176836438,
+   "surrogate_rooms": 10541.333333333334,
+   "surrogate_share": 0.7231152676468572,
+   "tco2": 3957.5,
+   "undersized_new": 25.333333333333332,
+   "undersized_per_year": 34.833333333333336,
+   "years_with_undersizing": 6
+  },
+  "platform_no_slices": {
+   "audit_rooms": 341.1666666666667,
+   "bad_months": 6.666666666666667,
+   "blocked_by_gate": 4.166666666666667,
+   "blocked_by_shadow": 1.5,
+   "candidates": 12.0,
+   "cost_eur": 2334003.7333333334,
+   "decision_checks": 31.333333333333332,
+   "engineer_hours": 4223.9366666666665,
+   "fallback_rooms": 7693.666666666667,
+   "monthly_fallback_share": [
+    0.5221,
+    0.3593,
+    0.3241,
+    0.6389,
+    0.6391,
+    0.7215,
+    0.5685,
+    0.6461,
+    0.4304,
+    0.5315,
+    0.4812,
+    0.4598
+   ],
+   "net_eur": -2334003.7333333334,
+   "oversize_kw": 4191.666666666667,
+   "per_year": {
+    "cost_eur": [
+     2152923.2,
+     2150542.8,
+     2747076.0,
+     2176536.0,
+     2203950.0,
+     2572994.4
+    ],
+    "engineer_hours": [
+     4242.71,
+     4170.790000000001,
+     4391.900000000001,
+     4168.650000000001,
+     4303.349999999999,
+     4066.219999999999
+    ],
+    "regressions": [
+     5.0,
+     4.0,
+     5.0,
+     5.0,
+     4.0,
+     3.0
+    ],
+    "undersized": [
+     2.0,
+     4.0,
+     3.0,
+     4.0,
+     2.0,
+     6.0
+    ]
+   },
+   "physics_rooms": 7693.666666666667,
+   "projects": 168.0,
+   "promotions": 5.833333333333333,
+   "regressions": 4.333333333333333,
+   "rollbacks": 0.0,
+   "rooms": 14577.666666666666,
+   "served_loss": 0.21813123595886694,
+   "served_loss_new": 0.17497237171162194,
+   "surrogate_rooms": 6884.0,
+   "surrogate_share": 0.4722292090640935,
+   "tco2": 838.3333333333334,
+   "undersized_new": 1.6666666666666667,
+   "undersized_per_year": 3.5,
+   "years_with_undersizing": 6
+  },
+  "ship_on_average": {
+   "audit_rooms": 733.8333333333334,
+   "bad_months": 5.833333333333333,
+   "blocked_by_gate": 7.833333333333333,
+   "blocked_by_shadow": 0.0,
+   "candidates": 12.0,
+   "cost_eur": 15008015.933333335,
+   "decision_checks": 0.0,
+   "engineer_hours": 804.2466666666664,
+   "fallback_rooms": 0.0,
+   "monthly_fallback_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "net_eur": -15008015.933333335,
+   "oversize_kw": 34804.166666666664,
+   "per_year": {
+    "cost_eur": [
+     11220882.8,
+     8701384.0,
+     13260742.0,
+     21574678.8,
+     23143231.6,
+     12147176.4
+    ],
+    "engineer_hours": [
+     777.7900000000001,
+     834.0499999999996,
+     828.6999999999996,
+     788.59,
+     776.5299999999999,
+     819.82
+    ],
+    "regressions": [
+     3.0,
+     2.0,
+     5.0,
+     4.0,
+     0.0,
+     4.0
+    ],
+    "undersized": [
+     62.0,
+     39.0,
+     24.0,
+     19.0,
+     51.0,
+     74.0
+    ]
+   },
+   "physics_rooms": 0.0,
+   "projects": 168.0,
+   "promotions": 4.166666666666667,
+   "regressions": 3.0,
+   "rollbacks": 0.0,
+   "rooms": 14577.666666666666,
+   "served_loss": 0.590468720338875,
+   "served_loss_new": 1.1656315500504324,
+   "surrogate_rooms": 14577.666666666666,
+   "surrogate_share": 1.0,
+   "tco2": 6960.833333333333,
+   "undersized_new": 31.5,
+   "undersized_per_year": 44.833333333333336,
+   "years_with_undersizing": 6
+  }
+ },
+ "projects": 168.0,
+ "rooms": 14577.666666666666,
+ "seconds": 88.9,
+ "seed": 31,
+ "split": "dev",
+ "years": 6
+}

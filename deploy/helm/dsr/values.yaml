@@ -1,0 +1,14 @@
+image:
+  repository: dsracr.azurecr.io/dsr
+  tag: "1.0.0"
+replicas: 2
+resources:
+  requests: {cpu: 250m, memory: 384Mi}
+  limits: {cpu: "1", memory: 768Mi}
+autoscaling: {min: 2, max: 10, cpu: 70}
+registry:
+  storageClass: azurefile-csi        # shared by every replica (ReadWriteMany)
+  size: 2Gi
+serviceMonitor: true
+workloadIdentity:
+  clientId: ""                    # the managed identity that reads the model store in Azure

@@ -1,0 +1,71 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -c constraints.txt -e ".[dev]"
+      - run: ruff check src tests
+      - name: Tests (calculation, surrogate, registry gates, service routing, study discipline)
+        run: pytest -q
+      - name: Pre-registered claims hold on the committed dev results
+        run: dsr claims
+      - name: README and charts are generated, not edited
+        run: |
+          dsr readme
+          git diff --exit-code README.md docs/charts/
+      - name: Rerunning the dev years here gives the same claim verdicts
+        run: |
+          cp results/dev.json /tmp/dev.json
+          dsr dev
+          dsr reproduce /tmp/dev.json
+
+  service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The service builds, runs as non-root, routes unseen markets to the calculation and refuses ungated promotions
+        run: |
+          docker build -t dsr:ci .
+          docker run -d -p 8080:8080 --name api dsr:ci
+          for i in $(seq 1 60); do curl -sf localhost:8080/readyz && break; sleep 2; done
+          test "$(docker exec api id -u)" = "10001"
+          curl -sf localhost:8080/v1/size -H 'content-type: application/json' -d @deploy/examples/zurich-office.json | jq -e '.out_of_distribution_rooms == 0'
+          curl -sf localhost:8080/v1/size -H 'content-type: application/json' -d @deploy/examples/dubai-lab.json | jq -e '.out_of_distribution_rooms == 24'
+          jq '{model: (. + {version: 9}), fingerprint: {data: "ci"}}' deploy/model/v1.json > /tmp/m.json
+          curl -sf localhost:8080/v1/models -H 'content-type: application/json' -d @/tmp/m.json | jq -e '.version == 9'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/v1/models/9/promote -H 'content-type: application/json' -d '{"to":"shadow","actor":"ci"}')" = "409"
+          curl -sf localhost:8080/metrics | grep -q dsr_rooms_total
+
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform is formatted and valid
+        working-directory: infra/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+      - uses: azure/setup-helm@v4
+      - name: The Helm chart lints and renders
+        run: |
+          helm lint deploy/helm/dsr
+          helm template dsr deploy/helm/dsr > /dev/null
+
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: dashboard }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: dashboard/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

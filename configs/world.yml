@@ -1,0 +1,59 @@
+# The simulated world: an engineering firm's design projects, the engineering calculation that sizes them, and a
+# year of model releases. Every number is an assumption, stated so it can be argued with.
+# Units: metres, W, kW, degrees C, W/m2, hours, EUR.
+
+seeds: {dev: 31, heldout: 59}
+years: 6                          # simulated years per split
+months: 12
+
+climates:                         # design conditions per market: winter and summer design temperatures, peak solar on a vertical facade
+  oslo:      {winter: -20, summer: 27, solar: 650, humid: 0.2, opens: 0}
+  zurich:    {winter: -8,  summer: 32, solar: 720, humid: 0.3, opens: 0}
+  london:    {winter: -3,  summer: 29, solar: 690, humid: 0.4, opens: 0}
+  toronto:   {winter: -20, summer: 31, solar: 760, humid: 0.5, opens: 3}
+  madrid:    {winter: -2,  summer: 38, solar: 860, humid: 0.2, opens: 5}
+  dubai:     {winter: 12,  summer: 46, solar: 980, humid: 0.8, opens: 7}
+  singapore: {winter: 23,  summer: 34, solar: 900, humid: 0.95, opens: 9}
+
+building_types:                   # internal gains and ventilation by use; hospital and lab arrive later in the year
+  office:      {occ_m2: 10.0, equip: 15, light: 8,  vent_lps: 10, hours: 10, opens: 0, weight: 0.40}
+  residential: {occ_m2: 25.0, equip: 4,  light: 5,  vent_lps: 7,  hours: 14, opens: 0, weight: 0.30}
+  school:      {occ_m2: 2.5,  equip: 6,  light: 9,  vent_lps: 8,  hours: 8,  opens: 0, weight: 0.15}
+  hospital:    {occ_m2: 8.0,  equip: 25, light: 12, vent_lps: 25, hours: 24, opens: 4, weight: 0.10}
+  lab:         {occ_m2: 12.0, equip: 60, light: 12, vent_lps: 40, hours: 12, opens: 6, weight: 0.05}
+
+projects:
+  per_month: 14
+  rooms: [30, 140]
+  home_markets: [oslo, zurich, london]   # where the firm's history (and the first training data) comes from
+  new_market_share: 0.45                 # once a market opens, the share of projects that go to new markets
+room:
+  area: [12, 120]
+  height: [2.7, 4.0]
+  facade_ratio: [0.0, 1.2]               # external wall area per m2 of floor
+  wwr: [0.1, 0.8]                        # window-to-wall ratio
+  u_wall: [0.15, 0.6]                    # W/m2K
+  u_window: [0.7, 2.8]
+  shgc: [0.25, 0.65]
+  ach: [0.1, 0.7]                        # infiltration air changes per hour
+  mass: [0.3, 1.0]                       # thermal mass: 0 light, 1 heavy
+internal_temp: {winter: 21, summer: 24}
+
+plant:
+  diversity: 0.85                        # coincident building peak / sum of room peaks
+  margin: 0.10                           # sizing margin on the predicted load
+  catalogue_kw: [50, 75, 100, 150, 200, 250, 300, 400, 500, 650, 800, 1000, 1250, 1500, 2000, 2500, 3000]
+
+history_projects: 120                    # projects calculated by engineers before the first surrogate (home markets, office and residential)
+audit_share: 0.05                        # rooms engineers recalculate by hand on every live project, whatever the design
+
+candidates:                              # what the model team tries each month; defects happen
+  hidden: [32, 64]
+  epochs: 30
+  lr: 0.003
+  max_rows: 24000                        # most recent rows used for training
+  defects:
+    none: 0.70
+    stale_features: 0.10                 # the infiltration and ventilation inputs are dropped by a broken feature join
+    unit_bug: 0.10                       # window area arrives in square feet from one ingestion path
+    overfit_home: 0.10                   # trained only on home markets by a sampling bug

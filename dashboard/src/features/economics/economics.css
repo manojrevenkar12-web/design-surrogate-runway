@@ -1,0 +1,20 @@
+.econ { background: var(--surface); border-radius: var(--radius-md); padding: var(--space-5); display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: var(--space-5); align-items: center; }
+.econ svg { width: 100%; height: auto; }
+.tick { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+.tick.end { text-anchor: end; }
+.line { fill: none; stroke-width: 2; }
+.line-always_physics { stroke: var(--ink); }
+.line-platform { stroke: var(--signal); stroke-width: 2.6; }
+.line-platform_no_decision_check { stroke: var(--base); }
+.be { stroke: var(--signal); stroke-dasharray: 3 3; }
+.cursor { stroke: var(--alert); }
+.econ-side label { display: grid; gap: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+.econ-side input { accent-color: var(--signal); }
+.econ-side b { color: var(--ink); font-size: var(--text-lg); }
+.econ-side p { margin: var(--space-3) 0 0; }
+.worse { color: var(--alert); } .better { color: var(--signal); }
+.legend { font-size: var(--text-xs); color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.legend i { width: 14px; height: 3px; display: inline-block; }
+.k-phys { background: var(--ink); } .k-plat { background: var(--signal); } .k-ndc { background: var(--base); }
+@media (max-width: 760px) { .econ { grid-template-columns: 1fr; } }
+.legend b { font-size: inherit !important; }

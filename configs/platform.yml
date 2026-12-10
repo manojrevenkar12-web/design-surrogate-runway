@@ -1,0 +1,107 @@
+# The designs compared in the study, and the platform's settings.
+
+lead: platform
+
+designs:
+  always_physics:
+    label: "Engineers calculate every room"
+    note: "Today's practice: the engineering calculation for every room, reviewed by an engineer. Accurate and slow."
+    surrogate: false
+  ship_on_average:
+    label: "Surrogate, shipped on its average error"
+    note: "A new model goes live when its error on a random holdout of past projects improves. No slices, no shadow, no fallback, no monitoring."
+    surrogate: true
+    gate: global
+    shadow: false
+    fallback: false
+    monitor: false
+  platform:
+    label: "Platform: sliced gates, shadow, fallback, rollback"
+    note: "Physics checks per climate and building type, a month in shadow on live projects, out-of-distribution rooms routed to the engineering calculation, a hand calculation where the surrogate's uncertainty could change the plant chosen, bias correction per slice from audits, and rollback when live audits show undersizing."
+    surrogate: true
+    gate: sliced
+    shadow: true
+    fallback: true
+    monitor: true
+    calibrate: true
+    decision_check: true
+  platform_no_decision_check:
+    label: "Platform without the decision check"
+    note: "Everything but calculating the building by hand when the surrogate's uncertainty could change the plant unit chosen."
+    surrogate: true
+    gate: sliced
+    shadow: true
+    fallback: true
+    monitor: true
+    calibrate: true
+  platform_no_fallback:
+    label: "Platform without fallback"
+    note: "Everything but routing out-of-distribution rooms to the engineering calculation."
+    surrogate: true
+    gate: sliced
+    shadow: true
+    fallback: false
+    monitor: true
+    calibrate: true
+    decision_check: true
+  platform_no_slices:
+    label: "Platform, gated on the average only"
+    note: "Shadow, fallback and rollback, but the release gate looks at the average error, not each climate and building type."
+    surrogate: true
+    gate: global
+    shadow: true
+    fallback: true
+    monitor: true
+    calibrate: true
+    decision_check: true
+
+gates:
+  holdout_share: 0.2              # rows kept out of training to compare versions on the average
+  holdout_recent_rows: 3000       # the most recent holdout rows: the average a version is judged on follows current work
+  golden_share: 0.5               # audited rooms kept out of training as the physics-checked golden set
+  min_slice_rows: 25              # a slice needs this many golden rooms before its gate applies
+  slice_tolerance: 0.05           # a candidate may be at most this much worse on any slice (absolute loss)
+  global_tolerance: 0.01          # ... and no worse on average beyond training noise
+  under_weight: 3.0               # undersizing counts three times in the loss
+
+decision_check:                   # calculate the building by hand when need x (1 +/- band) spans two catalogue units
+  band: 0.02
+
+calibration:                      # bias correction per climate x building type, from the golden set
+  min_rows: 15
+  clip: [0.85, 1.15]
+
+shadow:
+  tolerance: 0.03                 # candidate vs production on the month's live audited rooms
+
+monitor:
+  rollback_loss: 0.35             # production loss on a month's audited rooms that triggers a rollback
+  min_rooms: 30
+
+fallback:
+  chi2: 80.0                      # squared Mahalanobis distance beyond which a room is out of distribution (22 features)
+  min_climate_rows: 400           # a climate with fewer training rooms is out of distribution as a whole
+
+benchmark_rooms_per_slice: 40     # truth sample per open slice for scoring shipped regressions (evaluation only)
+regression:                       # a promotion that makes a slice that worked this much worse is a shipped regression
+  relative: 0.15
+  absolute: 0.05
+  usable_loss: 0.30               # a slice "worked" if the previous version's loss there was below this
+
+costs:
+  engineer_hour_eur: 120
+  physics_hours_per_room: 0.5     # set up, run and check the calculation for one room
+  review_hours_per_room: 0.03     # check a surrogate's result for one room
+  undersized_plant_eur: 60000     # redesign, delay, change orders when a plant turns out too small
+  oversize_eur_per_kw: 350        # equipment, space and installation
+  oversize_tco2_per_kw: 0.2       # embodied carbon of capacity nobody needed
+  training_run_eur: 4             # GPU time per candidate
+  platform_eur: 150000            # an MLOps engineer and the Azure estate, a year
+  adhoc_eur: 40000                # the ad-hoc version: notebooks and a VM, a year
+
+reproduction:                     # rerunning the study on another machine (CI)
+  retrained:                      # the study trains as it runs, so rounding differences move a few decisions
+    exact: [years, projects, rooms, seed, split]
+    only: ["designs.*.undersized_per_year", "designs.*.engineer_hours", "designs.*.net_eur"]
+    rel_tol: 0.08
+    abs_tol: 0.6
