@@ -1,0 +1,161 @@
+{
+ "claims": [
+  {
+   "checks": [
+    {
+     "lhs": 0.0359,
+     "ok": true,
+     "op": "<=",
+     "path": "derived.undersized_ratio_vs_average",
+     "rhs": 0.2
+    },
+    {
+     "lhs": 8375361.9333,
+     "ok": true,
+     "op": ">=",
+     "path": "compare.platform_vs_ship_on_average.cost_gain_eur",
+     "rhs": 5000000.0
+    },
+    {
+     "lhs": 6.0,
+     "ok": true,
+     "op": ">=",
+     "path": "compare.platform_vs_ship_on_average.years_cheaper",
+     "rhs": 5.0
+    }
+   ],
+   "holds": true,
+   "id": "platform_beats_shipping_on_the_average",
+   "text": "Against shipping surrogates on their average error, the platform undersizes at most a fifth as many plants, costs at least EUR 5m a year less, and is cheaper in at least 5 of 6 years."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 1.3333,
+     "ok": true,
+     "op": "<=",
+     "path": "designs.platform.undersized_per_year",
+     "rhs": 7.0
+    },
+    {
+     "lhs": 6.0,
+     "ok": true,
+     "op": ">=",
+     "path": "compare.platform_vs_platform_no_fallback.years_cheaper",
+     "rhs": 5.0
+    }
+   ],
+   "holds": true,
+   "id": "fallback_is_what_keeps_plants_sized",
+   "text": "Routing out-of-distribution rooms to the engineering calculation cuts undersized plants to at most a quarter, and is cheaper in at least 5 of 6 years."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 1.3333,
+     "ok": true,
+     "op": "<=",
+     "path": "designs.platform.undersized_per_year",
+     "rhs": 2.25
+    },
+    {
+     "lhs": 174943.6,
+     "ok": true,
+     "op": ">",
+     "path": "compare.platform_vs_platform_no_decision_check.cost_gain_eur",
+     "rhs": 0.0
+    }
+   ],
+   "holds": true,
+   "id": "decision_check_pays_for_itself",
+   "text": "Calculating the building by hand when the surrogate's uncertainty could change the unit chosen cuts undersized plants by at least a quarter and costs less overall."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 4.1667,
+     "ok": true,
+     "op": "<",
+     "path": "designs.platform.regressions",
+     "rhs": 5.1667
+    },
+    {
+     "lhs": 6.0,
+     "ok": true,
+     "op": ">=",
+     "path": "compare.platform_vs_platform_no_slices.years_fewer_undersized",
+     "rhs": 4.0
+    }
+   ],
+   "holds": true,
+   "id": "sliced_gates_ship_fewer_regressions",
+   "text": "Gating each climate and building type against physics ships fewer regressions than gating on the average, and undersizes no more plants in at least 4 of 6 years."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.4199,
+     "ok": true,
+     "op": ">=",
+     "path": "derived.hours_saved_share",
+     "rhs": 0.3
+    }
+   ],
+   "holds": true,
+   "id": "engineers_get_time_back",
+   "text": "The platform saves at least 30% of the engineering hours spent on load calculations."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 40681.9333,
+     "ok": true,
+     "op": ">",
+     "path": "derived.cost_vs_physics_eur",
+     "rhs": 0.0
+    },
+    {
+     "lhs": 0.5528,
+     "ok": true,
+     "op": "<",
+     "path": "derived.break_even_hours_per_room",
+     "rhs": 1.0
+    }
+   ],
+   "holds": true,
+   "id": "limit_not_yet_cheaper_than_engineers",
+   "text": "Stated limit: at 0.5 engineering hours per room the platform still costs more than calculating every room by hand; it breaks even below 1 hour per room."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.6667,
+     "ok": true,
+     "op": "<",
+     "path": "designs.always_physics.undersized_per_year",
+     "rhs": 1.3333
+    }
+   ],
+   "holds": true,
+   "id": "limit_engineers_undersize_less",
+   "text": "Stated limit: calculating every room still undersizes fewer plants than the platform does."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 4.1667,
+     "ok": true,
+     "op": ">=",
+     "path": "designs.platform.regressions",
+     "rhs": 1.0
+    }
+   ],
+   "holds": true,
+   "id": "limit_regressions_still_ship",
+   "text": "Stated limit: even with sliced gates and shadow, at least one regression a year reaches production on average."
+  }
+ ],
+ "held": 8,
+ "split": "heldout",
+ "total": 8
+}

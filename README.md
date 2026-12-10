@@ -34,35 +34,35 @@ machinery that decides when the surrogate may answer, and the evidence of what t
 - **Platform without the decision check**: Everything but calculating the building by hand when the surrogate's uncertainty could change the plant unit chosen.
 - **Platform: sliced gates, shadow, fallback, rollback**: Physics checks per climate and building type, a month in shadow on live projects, out-of-distribution rooms routed to the engineering calculation, a hand calculation where the surrogate's uncertainty could change the plant chosen, bias correction per slice from audits, and rollback when live audits show undersizing.
 
-Every design meets the same 168 projects and 14,578 rooms a year, in oslo, zurich, london, toronto, madrid, dubai, singapore; new markets and building
+Every design meets the same 168 projects and 14,322 rooms a year, in oslo, zurich, london, toronto, madrid, dubai, singapore; new markets and building
 types (hospitals, labs) open during the year, and a tenth of the model team's monthly candidates carry a defect
 (a broken feature join, a unit bug, a sampling bug). Engineers audit 5% of rooms in every design.
 
-### Results (dev: 6 simulated years, mean per year, seed 31)
+### Results (held-out: 6 simulated years, mean per year, seed 59)
 
 | Design | Undersized plants | Oversized kW | Embodied tCO₂ | Engineer hours | Rooms by surrogate | Promotions | Regressions shipped | Stopped at gate | Stopped in shadow | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Engineers calculate every room | 1.3 | 3,246 | 649 | 7,289 | 0% | 0.0 | 0.0 | 0.0 | 0.0 | €2.09m |
-| Surrogate, shipped on its average error | 44.8 | 34,804 | 6,961 | 804 | 100% | 4.2 | 3.0 | 7.8 | 0.0 | €15.01m |
-| Platform without fallback | 34.8 | 19,788 | 3,958 | 2,598 | 72% | 3.7 | 3.0 | 5.7 | 2.3 | €9.48m |
-| Platform, gated on the average only | 3.5 | 4,192 | 838 | 4,224 | 47% | 5.8 | 4.3 | 4.2 | 1.5 | €2.33m |
-| Platform without the decision check | 5.7 | 4,675 | 935 | 3,082 | 65% | 3.8 | 1.7 | 6.5 | 1.7 | €2.50m |
-| **Platform: sliced gates, shadow, fallback, rollback** | 3.0 | 4,050 | 810 | 4,277 | 46% | 4.7 | 3.0 | 5.3 | 1.7 | €2.26m |
+| Engineers calculate every room | 0.7 | 3,104 | 621 | 7,161 | 0% | 0.0 | 0.0 | 0.0 | 0.0 | €1.99m |
+| Surrogate, shipped on its average error | 37.2 | 22,962 | 4,592 | 791 | 100% | 5.2 | 4.0 | 6.8 | 0.0 | €10.40m |
+| Platform without fallback | 28.0 | 15,150 | 3,030 | 2,726 | 70% | 4.3 | 3.5 | 4.7 | 2.5 | €7.46m |
+| Platform, gated on the average only | 2.2 | 3,621 | 724 | 4,108 | 48% | 6.8 | 5.2 | 3.8 | 0.8 | €2.04m |
+| Platform without the decision check | 3.0 | 4,371 | 874 | 2,846 | 68% | 4.5 | 3.3 | 5.2 | 2.2 | €2.20m |
+| **Platform: sliced gates, shadow, fallback, rollback** | 1.3 | 3,708 | 742 | 4,154 | 47% | 4.8 | 4.2 | 4.8 | 1.8 | €2.03m |
 
 What the numbers say:
 
-- **Shipping on the average is a disaster.** It undersizes 44.8 plants a year and costs €15.01m; the platform
-  undersizes 3.0 and costs €2.26m: €12.75m a year less.
-- **Fallback does most of the work.** Without it, 34.8 undersized plants a year. Knowing when not to answer is
+- **Shipping on the average is a disaster.** It undersizes 37.2 plants a year and costs €10.40m; the platform
+  undersizes 1.3 and costs €2.03m: €8.38m a year less.
+- **Fallback does most of the work.** Without it, 28.0 undersized plants a year. Knowing when not to answer is
   worth more than any gate.
-- **The decision check is cheap insurance.** Without it 5.7 undersized plants a year; with it 3.0, and lower
+- **The decision check is cheap insurance.** Without it 3.0 undersized plants a year; with it 1.3, and lower
   cost overall.
-- **Sliced gates ship fewer regressions** (3.0 against 4.3 a year on the average gate), but not none.
-- **Engineers get 41% of their calculation hours back** (3,012 hours a year); the surrogate answers
-  46% of rooms.
+- **Sliced gates ship fewer regressions** (4.2 against 5.2 a year on the average gate), but not none.
+- **Engineers get 42% of their calculation hours back** (3,007 hours a year); the surrogate answers
+  47% of rooms.
 - **Not yet cheaper than engineers.** At 0.5 engineering hours per room, calculating every room costs
-  €2.09m and undersizes 1.3 plants a year; the platform costs €170k more. It breaks even at
-  **0.72 hours per room**. Both are stated as limits in the claims.
+  €1.99m and undersizes 0.7 plants a year; the platform costs €41k more. It breaks even at
+  **0.55 hours per room**. Both are stated as limits in the claims.
 
 ![Engineer hours](docs/charts/hours.svg)
 ![Cost](docs/charts/cost.svg)
@@ -71,13 +71,13 @@ What the numbers say:
 
 | Against | Cost saved a year | Years cheaper | Years with no more undersized plants |
 |---|---|---|---|
-| Engineers calculate every room | −€170k | 1 of 6 | 2 of 6 |
-| Surrogate, shipped on its average error | €12.75m | 6 of 6 | 6 of 6 |
-| Platform without fallback | €7.22m | 6 of 6 | 6 of 6 |
-| Platform, gated on the average only | €73k | 4 of 6 | 6 of 6 |
-| Platform without the decision check | €235k | 4 of 6 | 5 of 6 |
+| Engineers calculate every room | −€41k | 3 of 6 | 3 of 6 |
+| Surrogate, shipped on its average error | €8.38m | 6 of 6 | 6 of 6 |
+| Platform without fallback | €5.43m | 6 of 6 | 6 of 6 |
+| Platform, gated on the average only | €14k | 2 of 6 | 6 of 6 |
+| Platform without the decision check | €175k | 4 of 6 | 5 of 6 |
 
-### Pre-registered claims (8 of 8 hold on the dev years)
+### Pre-registered claims (8 of 8 hold on the held-out years)
 
 Written after the dev years, locked by hash (`results/heldout.lock`) before the held-out years ran once
 ([configs/claims.yml](configs/claims.yml), [docs/HELDOUT_LOG.md](docs/HELDOUT_LOG.md)).
@@ -108,7 +108,7 @@ Written after the dev years, locked by hash (`results/heldout.lock`) before the 
 ```bash
 pip install -e ".[dev]" -c constraints.txt
 pytest -q
-dsr dev && dsr claims           # 6 years per split, about 88.9 s
+dsr dev && dsr claims           # 6 years per split, about 92.2 s
 dsr readme && dsr export
 
 uvicorn dsr.serve.app:app --port 8000
